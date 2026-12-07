@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ḥayya ʿalal-falāḥ — Halal Nutrition &amp; Foods</title>
+<style>
+  :root{
+    --green-deep:#0d3b2e;
+    --green:#14584340;
+    --green-mid:#177a5b;
+    --gold:#c9a24b;
+    --gold-light:#e3c883;
+    --cream:#faf6ec;
+    --ink:#1c2b26;
+    --white:#ffffff;
+    --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI', Tahoma, Arial, sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:700;color:var(--green-deep)}
+  .arabic{
+    font-size:1.35em;
+    color:var(--gold);
+    letter-spacing:1px;
+  }
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(13,59,46,.97);
+    backdrop-filter:blur(6px);
+    box-shadow:0 2px 14px rgba(0,0,0,.18);
+  }
+  nav{
+    max-width:1150px;margin:auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:.9rem 1.5rem;
+    flex-wrap:wrap;gap:.6rem;
+  }
+  .logo{
+    display:flex;align-items:center;gap:.7rem;
+    color:var(--white);text-decoration:none;
+  }
+  .logo-mark{
+    width:44px;height:44px;border-radius:50%;
+    border:2px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-family:Georgia,serif;color:var(--gold);
+    font-size:1.25rem;font-weight:bold;
+    background:radial-gradient(circle at 30% 30%, #16674d, #0d3b2e);
+  }
+  .logo b{font-family:Georgia,serif;font-size:1.15rem;display:block;line-height:1.15}
+  .logo span{display:block;font-size:.72rem;color:var(--gold-light);letter-spacing:2px;text-transform:uppercase}
+  nav ul{list-style:none;display:flex;gap:1.6rem;flex-wrap:wrap}
+  nav a.navlink{color:#e8efe9;text-decoration:none;font-size:.95rem;transition:color .2s}
+  nav a.navlink:hover{color:var(--gold-light)}
+  .btn{
+    display:inline-block;
+    background:linear-gradient(135deg,var(--gold),#b08a35);
+    color:#221a06;font-weight:700;text-decoration:none;
+    padding:.75rem 1.6rem;border-radius:999px;
+    transition:transform .2s, box-shadow .2s;
+    border:none;cursor:pointer;font-size:.95rem;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(201,162,75,.4)}
+  .btn-outline{
+    background:transparent;color:var(--gold-light);
+    border:2px solid var(--gold);font-weight:600;
+  }
+  .btn-outline:hover{background:rgba(201,162,75,.15)}
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(1200px 500px at 80% -10%, rgba(201,162,75,.25), transparent),
+      linear-gradient(160deg,#0d3b2e 0%, #14533f 55%, #0d3b2e 100%);
+    color:var(--white);
+    padding:6rem 1.5rem 7rem;
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;opacity:.15;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg transform='rotate(-25 180 180)'%3E%3Cpath d='M120 180 a60 60 0 1 0 120 0 a60 60 0 1 0 -120 0 Z M130 172 a60 60 0 1 0 120 0 a60 60 0 1 0 -120 0 Z' fill='%23ffffff' fill-rule='evenodd'/%3E%3C/g%3E%3C/svg%3E");
+    background-size:360px;
+  }
+  .hero-inner{position:relative;max-width:880px;margin:auto}
+  .hero .tag{
+    display:inline-block;
+    border:1px solid var(--gold);
+    color:var(--gold-light);
+    border-radius:999px;padding:.4rem 1.3rem;
+    font-size:.8rem;letter-spacing:3px;text-transform:uppercase;
+    margin-bottom:1.8rem;
+  }
+  .hero h1{
+    color:var(--white);
+    font-size:clamp(2.4rem,6vw,4.2rem);
+    line-height:1.15;margin-bottom:.4rem;
+  }
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero .translit{
+    font-family:Georgia,serif;
+    color:var(--gold-light);font-size:1.15rem;margin-bottom:1.6rem;
+    letter-spacing:1px;
+  }
+  .hero p.lead{
+    font-size:clamp(1.05rem,2vw,1.3rem);
+    color:#dbe7df;max-width:640px;margin:0 auto 2.2rem;
+  }
+  .hero-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+  /* ---------- STATS ---------- */
+  .stats{
+    background:var(--white);
+    border-bottom:1px solid #eadfc8;
+  }
+  .stats-grid{
+    max-width:1150px;margin:auto;
+    display:grid;grid-template-columns:repeat(4,1fr);
+    gap:1rem;padding:2.2rem 1.5rem;
+    text-align:center;
+  }
+  .stat b{
+    display:block;font-size:2rem;color:var(--green-mid);
+    font-family:Georgia,serif;
+  }
+  .stat span{font-size:.85rem;color:#5a6b63;letter-spacing:1px;text-transform:uppercase}
+  @media(max-width:800px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+  /* ---------- SECTIONS ---------- */
+  section{padding:5rem 1.5rem}
+  .container{max-width:1150px;margin:auto}
+  .section-head{text-align:center;max-width:700px;margin:0 auto 3.2rem}
+  .section-head .eyebrow{
+    color:var(--gold);font-size:.8rem;letter-spacing:3px;
+    text-transform:uppercase;font-weight:700;display:block;margin-bottom:.6rem;
+  }
+  .section-head h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:.8rem}
+  .section-head p{color:#4d5c55}
+  /* ---------- PRODUCTS ---------- */
+  #products{background:var(--cream)}
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+    gap:1.8rem;
+  }
+  .card{
+    background:var(--white);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:0 4px 18px rgba(28,43,38,.07);
+    transition:transform .25s, box-shadow .25s;
+    display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:0 14px 34px rgba(28,43,38,.14)}
+  .card .thumb{
+    height:170px;display:flex;align-items:center;justify-content:center;
+    font-size:3.4rem;position:relative;
+  }
+  .card:nth-child(odd) .thumb{background:linear-gradient(140deg,#e9f3ec,#d5e8dc)}
+  .card:nth-child(even) .thumb{background:linear-gradient(140deg,#f6eed8,#eddfb8)}
+  .card .badge{
+    position:absolute;top:.9rem;right:.9rem;
+    background:var(--green-deep);color:var(--gold-light);
+    font-size:.68rem;font-weight:700;letter-spacing:1px;
+    padding:.3rem .7rem;border-radius:999px;text-transform:uppercase;
+  }
+  .card-body{padding:1.4rem 1.5rem 1.6rem;display:flex;flex-direction:column;flex:1}
+  .card-body h3{font-size:1.2rem;margin-bottom:.4rem}
+  .card-body .kicker{color:var(--green-mid);font-size:.8rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:.5rem}
+  .card-body p{font-size:.92rem;color:#4d5c55;flex:1}
+  .card-foot{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:1.1rem;
+  }
+  .price{font-family:Georgia,serif;font-size:1.3rem;font-weight:700;color:var(--green-deep)}
+  .price small{font-size:.75rem;color:#7a877f;font-weight:400}
+  .add{
+    background:var(--green-deep);color:var(--white);
+    border:none;border-radius:999px;padding:.5rem 1.1rem;
+    font-weight:700;cursor:pointer;font-size:.85rem;
+    transition:background .2s;
+  }
+  .add:hover{background:var(--green-mid)}
+  .add.added{background:var(--gold);color:#221a06}
+  /* ---------- VALUES / HALAL STORY ---------- */
+  #halal{background:var(--white)}
+  .split{
+    display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center;
+  }
+  @media(max-width:900px){.split{grid-template-columns:1fr}}
+  .ornament{
+    border-radius:var(--radius);
+    background:
+      radial-gradient(circle at 70% 20%, rgba(201,162,75,.35), transparent 55%),
+      linear-gradient(150deg,#14533f,#0d3b2e);
+    min-height:380px;display:flex;align-items:center;justify-content:center;
+    position:relative;overflow:hidden;
+  }
+  .ornament svg{width:74%;height:auto}
+  .values-list{list-style:none;margin-top:1.8rem}
+  .values-list li{
+    display:flex;gap:.9rem;margin-bottom:1.2rem;align-items:flex-start;
+  }
+  .values-list .dot{
+    flex:0 0 34px;height:34px;border-radius:50%;
+    background:linear-gradient(135deg,var(--gold),#b08a35);
+    color:#221a06;display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:.95rem;
+  }
+  .values-list b{display:block;color:var(--green-deep);font-size:1.02rem}
+  .values-list p{font-size:.92rem;color:#4d5c55}
+  /* ---------- CERT STRIP ---------- */
+  .certs{
+    background:var(--green-deep);color:#dfe9e2;
+    padding:2.6rem 1.5rem;text-align:center;
+  }
+  .certs-row{
+    max-width:980px;margin:auto;display:flex;gap:1.4rem;justify-content:center;flex-wrap:wrap;
+  }
+  .cert-chip{
+    border:1px solid rgba(201,162,75,.55);border-radius:14px;
+    padding:.9rem 1.5rem;font-size:.9rem;
+    background:rgba(201,162,75,.08);
+  }
+  .cert-chip b{color:var(--gold-light);display:block;font-size:1rem;letter-spacing:.5px}
+  .cert-note{margin-top:1.4rem;font-size:.82rem;color:#a9bdb3}
+  /* ---------- TESTIMONIALS ---------- */
+  .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.8rem}
+  .quote{
+    background:var(--white);border-radius:var(--radius);
+    padding:1.8rem 1.7rem;box-shadow:0 4px 18px rgba(28,43,38,.07);
+    border-top:4px solid var(--gold);
+  }
+  .quote p{font-style:italic;color:#41504a;margin-bottom:1rem}
+  .quote .who{font-weight:700;color:var(--green-deep);font-size:.92rem}
+  .quote .role{font-size:.8rem;color:#7a877f}
+  .stars{color:var(--gold);letter-spacing:2px;margin-bottom:.6rem;font-size:.95rem}
+  /* ---------- CTA / FOOTER ---------- */
+  .final-cta{
+    background:
+      radial-gradient(800px 300px at 20% 0%, rgba(201,162,75,.25), transparent),
+      linear-gradient(160deg,#0d3b2e,#16674d);
+    color:var(--white);text-align:center;padding:5.5rem 1.5rem;
+  }
+  .final-cta h2{color:var(--white);font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:1rem}
+  .final-cta p{color:#dbe7df;max-width:520px;margin:0 auto 2rem}
+  footer{
+    background:#092a20;color:#9fb5aa;padding:2.5rem 1.5rem;text-align:center;font-size:.85rem;
+  }
+  footer .brand{font-family:Georgia,serif;color:var(--gold-light);font-size:1.05rem;margin-bottom:.5rem}
+  footer a{color:var(--gold-light);text-decoration:none}
+  /* toast */
+  #toast{
+    position:fixed;bottom:1.4rem;left:50%;transform:translateX(-50%) translateY(120%);
+    background:var(--green-deep);color:var(--white);
+    padding:.8rem 1.5rem;border-radius:999px;font-size:.9rem;
+    box-shadow:0 10px 26px rgba(0,0,0,.3);
+    transition:transform .35s ease;z-index:200;
+    border:1px solid var(--gold);
+  }
+  #toast.show{transform:translateX(-50%) translateY(0)}
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a class="logo" href="#top">
+      <span class="logo-mark">ح</span>
+      <div>
+        <b>Ḥayya ʿalal-falāḥ</b>
+        <span>Halal Nutrition &amp; Foods</span>
+      </div>
+    </a>
+    <ul>
+      <li><a class="navlink" href="#products">Products</a></li>
+      <li><a class="navlink" href="#halal">Our Promise</a></li>
+      <li><a class="navlink" href="#voices">Voices</a></li>
+    </ul>
+    <a href="#order" class="btn">Shop Now</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <span class="tag">Halal Certified · Clean Nutrition</span>
+    <h1>Come to <em>Success</em> Through What Unifies You</h1>
+    <div class="translit arabic">حَيَّ عَلَى الْفَلَاح — “Hayya ʿalal-falāḥ”</div>
+    <p class="lead">
+      Wholesome, halal-certified foods and supplements crafted for people who believe
+      that what you put on your plate is the first step toward prosperity — in body,
+      mind, and spirit.
+    </p>
+    <div class="hero-cta">
+      <a href="#products" class="btn">Explore the Range</a>
+      <a href="#halal" class="btn btn-outline">Our Halal Promise</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stats-grid">
+    <div class="stat"><b>24+</b><span>Halal-Certified Products</span></div>
+    <div class="stat"><b>0%</b><span>Haram or Doubtful Ingredients</span></div>
+    <div class="stat"><b>3rd&nbsp;Party</b><span>Independent Certification</span></div>
+    <div class="stat"><b>15k+</b><span>Households Nourished</span></div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Nourish With Certainty</span>
+      <h2>The Falāḥ Range</h2>
+      <p>Every product is certified halal end-to-end — from sourcing and gelatin-free
+         encapsulation to alcohol-free flavoring. No grey areas, no guesswork.</p>
+    </div>
+    <div class="grid">
+      <article class="card reveal">
+        <div class="thumb">🥛<span class="badge">Best Seller</span></div>
+        <div class="card-body">
+          <div class="kicker">Protein</div>
+          <h3>Baraka Whey Isolate</h3>
+          <p>Grass-fed whey protein isolate with halal-certified enzymes — 27g protein,
+             zero artificial sweeteners, smooth date-and-vanilla flavor.</p>
+          <div class="card-foot"><span class="price">$42 <small>/ 900g</small></span><button class="add">Add +</button></div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="thumb">🍫<span class="badge">New</span></div>
+        <div class="card-body">
+          <div class="kicker">Snacks</div>
+          <h3>Medjool Energy Bites</h3>
+          <p>Medjool dates, almonds, and cold-pressed cacao pressed into bite-sized
+             sustained energy — no refined sugar, no preservatives.</p>
+          <div class="card-foot"><span class="price">$14 <small>/ 12 bites</small></span><button class="add">Add +</button></div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="thumb">💊<span class="badge">Gelatin-Free</span></div>
+        <div class="card-body">
+          <div class="kicker">Supplements</div>
+          <h3>Nūr Daily Multivitamin</h3>
+          <p>A complete daily multivitamin in plant-based capsules — iron, D3, B-complex
+             and zinc, formulated without pork-derived gelatin or alcohol carriers.</p>
+          <div class="card-foot"><span class="price">$24 <small>/ 60 caps</small></span><button class="add">Add +</button></div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="thumb">🍯<span class="badge">Raw</span></div>
+        <div class="card-body">
+          <div class="kicker">Pantry</div>
+          <h3>Sidr Mountain Honey</h3>
+          <p>Single-origin raw Sidr honey, cold-extracted and unfiltered — traceable
+             from hive to jar, sunnah-inspired sweetness straight from nature.</p>
+          <div class="card-foot"><span class="price">$38 <small>/ 500g</small></span><button class="add">Add +</button></div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="thumb">🌾<span class="badge">High Fiber</span></div>
+        <div class="card-body">
+          <div class="kicker">Grains</div>
+          <h3>Seven-Grain Baraka Blend</h3>
+          <p>Seven wholesome grains and seeds — barley, spelt, quinoa, black seed, and
+             more — milled fresh for hearty porridge and bread baking.</p>
+          <div class="card-foot"><span class="price">$11 <small>/ 1kg</small></span><button class="add">Add +</button></div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="thumb">☕<span class="badge">Ceremonial</span></div>
+        <div class="card-body">
+          <div class="kicker">Beverages</div>
+          <h3>Qahwa Herbal Infusion</h3>
+          <p>Caffeine-free herbal infusion of cardamom, ginger, cinnamon, and rose —
+             a warming nod to traditional hospitality, any time of day.</p>
+          <div class="card-foot"><span class="price">$16 <small>/ 30 bags</small></span><button class="add">Add +</button></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HALAL PROMISE -->
+<section id="halal">
+  <div class="container split">
+    <div class="ornament reveal" aria-hidden="true">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="94" fill="none" stroke="#e3c883" stroke-width="2"/>
+        <circle cx="100" cy="100" r="76" fill="none" stroke="#c9a24b" stroke-width="1.5" stroke-dasharray="4 6"/>
+        <path d="M100 30 L124 58 L164 62 L142 96 L164 130 L124 134 L100 168 L76 134 L36 130 L58 96 L36 62 L76 58 Z"
+              fill="none" stroke="#e3c883" stroke-width="2"/>
+        <circle cx="100" cy="96" r="26" fill="none" stroke="#e3c883" stroke-width="2"/>
+        <path d="M88 96 a12 12 0 0 1 24 0 a12 12 0 0 1 -24 0 M100 84 L100 108 M100 108 a6 6 0 1 0 6 6"
+              fill="none" stroke="#c9a24b" stroke-width="2"/>
+        <g stroke="#e3c883" stroke-width="1.5">
+          <path d="M100 8 L100 20 M100 180 L100 192 M8 100 L20 100 M180 100 L192 100"/>
+          <path d="M35 35 L43 43 M157 157 L165 165 M165 35 L157 43 M43 157 L35 165"/>
+        </g>
+      </svg>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow" style="color:var(--gold);font-size:.8rem;letter-spacing:3px;text-transform:uppercase;font-weight:700;display:block;margin-bottom:.6rem">Our Promise</span>
+      <h2 style="font-size:clamp(1.8rem,4vw,2.4rem)">Halal Is Not a Label.<br>It's a Standard.</h2>
+      <p style="color:#4d5c55;margin-top:.8rem">
+        Our name comes from the call that invites people toward success and flourishing.
+        We hold our food to the same standard: pure, wholesome (<em>ṭayyib</em>),
+        and beyond doubt at every stage.
+      </p>
+      <ul class="values-list">
+        <li><span class="dot">✓</span><div><b>Ingredient-Level Transparency</b>
+          <p>Every ingredient traceable to its source — full supplier declarations, no hidden E-numbers.</p></div></li>
+        <li><span class="dot">✓</span><div><b>Certified Production Lines</b>
+          <p>Facilities audited for cross-contamination and free of alcohol-based processing aids.</p></div></li>
+        <li><span class="dot">✓</span><div><b>Gelatin &amp; Animal-Derivative Free</b>
+          <p>Plant-based capsules, plant-derived emulsifiers — no pork derivatives, ever.</p></div></li>
+        <li><span class="dot">✓</span><div><b>Wholesome by Design</b>
+          <p>Ṭayyib alongside ḥalāl: real food, honest macros, nothing artificial lurking in the fine print.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<div class="certs">
+  <div class="certs-row">
+    <div class="cert-chip"><b>Halal-Certified Facility</b>Annual third-party audits</div>
+    <div class="cert-chip"><b>GMP Compliant</b>Good Manufacturing Practice</div>
+    <div class="cert-chip"><b>HACCP Verified</b>Food safety controls</div>
+    <div class="cert-chip"><b>No Alcohol Carriers</b>In flavors &amp; extracts</div>
+  </div>
+  <p class="cert-note">Certification status displayed here is illustrative — swap in your accredited certifier's marks (e.g., local halal authority) before launch.</p>
+</div>
+
+<!-- TESTIMONIALS -->
+<section id="voices">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Community Voices</span>
+      <h2>Loved by Those Who Read Labels</h2>
+    </div>
+    <div class="quotes">
+      <div class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Finally a protein powder I don't have to research for an hour. Everything is spelled out plainly — sourcing, enzymes, flavoring. Trust earned."</p>
+        <div class="who">Amina R.</div><div class="role">Marathon runner</div>
+      </div>
+      <div class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>"I send the Falāḥ gift box to family every Ramadan. The honey and Qahwa infusion have become staples in our home."</p>
+        <div class="who">Yusuf K.</div><div class="role">Home cook &amp; father of three</div>
+      </div>
+      <div class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>"As a lifter I care about macros, as a consumer I care about what's behind them. This brand respects both. The Baraka Blend porridge fuels my mornings."</p>
+        <div class="who">Mr. O.</div><div class="role">Weightlifter &amp; portfolio manager</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="order">
+  <h2>Begin Your Falāḥ</h2>
+  <p>Join 15,000+ households eating with certainty. Get 10% off your first order and seasonal recipes straight to your inbox.</p>
+  <form id="subForm" style="display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;max-width:520px;margin:auto">
+    <input type="email" required placeholder="you@example.com"
+      style="flex:1;min-width:220px;padding:.85rem 1.2rem;border-radius:999px;border:none;font-size:.95rem">
+    <button type="submit" class="btn">Claim 10% Off</button>
+  </form>
+</section>
+
+<footer>
+  <div class="brand">Ḥayya ʿalal-falāḥ</div>
+  <div>حَيَّ عَلَى الْفَلَاح — Pure food. Honest nutrition. Real prosperity.</div>
+  <div style="margin-top:.8rem"><a href="#">Contact</a> · <a href="#">Certifications</a> · <a href="#">Wholesale</a> · <a href="#">Privacy</a></div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Add-to-cart buttons
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>toast.classList.remove('show'), 2200);
+  }
+  document.querySelectorAll('.add').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const name = btn.closest('.card-body').querySelector('h3').textContent;
+      const wasAdded = btn.classList.toggle('added');
+      btn.textContent = wasAdded ? 'Added ✓' : 'Add +';
+      showToast(wasAdded ? `${name} added to your basket` : `${name} removed`);
+    });
+  });
+
+  // Newsletter form
+  document.getElementById('subForm').addEventListener('submit',(e)=>{
+    e.preventDefault();
+    showToast('Shukran! Your 10% code is on its way.');
+    e.target.reset();
+  });
+</script>
+</body>
+</html>
